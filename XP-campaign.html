@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botons Columna A, D, B/E i Accions</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    #contenidor {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    #titol {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+    }
+
+    .capcalera-be {
+      font-size: 20px;
+      font-weight: 500;
+      text-align: center;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    #subtitol {
+      font-size: 14px;
+      text-align: center;
+      margin: -4px 0 6px 0;
+      color: #aaaaaa;
+    }
+
+    button {
+      width: 100%;
+      min-height: 54px;
+      background-color: #1f1f1f;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 17px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:active {
+      background-color: #ffffff;
+      color: #000000;
+      transform: scale(0.98);
+    }
+
+    button.boto-daurat {
+      background-color: #d4af37;
+      color: #000000;
+      border-color: #f5d76e;
+    }
+
+    button.boto-daurat .separador-barra {
+      color: #000000;
+    }
+
+    button.boto-daurat:active {
+      background-color: #f5d76e;
+      color: #000000;
+    }
+
+    button.boto-resultats {
+      width: calc(100% + 16px);
+      margin-left: -8px;
+      margin-top: 10px;
+      min-height: 58px;
+      background-color: #cccccc;
+      color: #000000;
+      border-color: #e5e5e5;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    button.boto-resultats:active {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    button.boto-reset {
+      width: auto;
+      align-self: center;
+      min-height: 38px;
+      padding: 8px 18px;
+      margin-top: 2px;
+      background-color: #5c1111;
+      color: #ffcccc;
+      border: 1.5px solid #e53935;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    button.boto-reset:active {
+      background-color: #e53935;
+      color: #ffffff;
+    }
+
+    .boto-tornar {
+      background-color: #000000;
+      color: #aaaaaa;
+      border-color: #666666;
+      min-height: 46px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .boto-tornar:active {
+      background-color: #222222;
+      color: #ffffff;
+    }
+
+    .avis-bonus {
+      font-size: 13px;
+      color: #f5d76e;
+      background-color: rgba(212, 175, 55, 0.12);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    .grup-resultat-d {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 2.5px solid #e53935;
+      border-radius: 14px;
+      padding: 12px;
+      background-color: rgba(229, 57, 53, 0.06);
+    }
+
+    .capcalera-grup-d {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ff6b6b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fila-resultat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 62px;
+      background-color: #161616;
+      border: 2px solid #ffffff;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .info-resultat {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .context-resultat {
+      font-size: 12px;
+      color: #aaaaaa;
+    }
+
+    .total-resultat {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f5d76e;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .fila-accio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 62px;
+      background-color: #161616;
+      border: 2px solid #ffffff;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .text-accio {
+      font-size: 16px;
+      font-weight: bold;
+      text-align: left;
+      line-height: 1.25;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .controls-comptador {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .boto-circular {
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background-color: #262626;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .boto-circular:active {
+      background-color: #ffffff;
+      color: #000000;
+      transform: scale(0.94);
+    }
+
+    .valor-comptador {
+      min-width: 28px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-b {
+      font-weight: 800;
+      font-size: 1.15em;
+    }
+
+    .separador-barra {
+      color: #aaaaaa;
+      margin: 0 4px;
+      font-weight: 500;
+    }
+
+    #estat {
+      font-size: 17px;
+      color: #aaaaaa;
+      text-align: center;
+      margin-top: 24px;
+      max-width: 420px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="estat">Carregant dades...</div>
+  <div id="contenidor"></div>
+
+  <script>
+    const url = 'https://script.google.com/macros/s/AKfycbw0wjKTDgn42D-Y5GfX-7VBE90h2kFgqpT-4Xo_OINxNj702pvMGpiV830ENh5OKMWX/exec';
+
+    let totesLesFiles = [];
+    const comptadorsAccions = {};
+    let audioCtx = null;
+
+    function obtenirAudioCtx() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function tocarNota(ctx, { freqInici, freqFi, inici, durada, tipus = 'sine', volum = 0.16 }) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = tipus;
+      osc.frequency.setValueAtTime(freqInici, inici);
+      if (freqFi !== undefined) {
+        osc.frequency.exponentialRampToValueAtTime(freqFi, inici + durada);
+      }
+
+      gain.gain.setValueAtTime(0.0001, inici);
+      gain.gain.exponentialRampToValueAtTime(volum, inici + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, inici + durada);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(inici);
+      osc.stop(inici + durada + 0.02);
+    }
+
+    function reproduirPingAlegre() {
+      const ctx = obtenirAudioCtx();
+      if (!ctx) return;
+      const ara = ctx.currentTime;
+      tocarNota(ctx, { freqInici: 1046.5, freqFi: 1174.66, inici: ara, durada: 0.09, tipus: 'triangle', volum: 0.18 });
+      tocarNota(ctx, { freqInici: 1567.98, freqFi: 1760, inici: ara + 0.075, durada: 0.16, tipus: 'sine', volum: 0.16 });
+    }
+
+    function reproduirPongTrist() {
+      const ctx = obtenirAudioCtx();
+      if (!ctx) return;
+      const ara = ctx.currentTime;
+      tocarNota(ctx, { freqInici: 329.63, freqFi: 293.66, inici: ara, durada: 0.13, tipus: 'triangle', volum: 0.16 });
+      tocarNota(ctx, { freqInici: 261.63, freqFi: 196.0, inici: ara + 0.11, durada: 0.24, tipus: 'sine', volum: 0.17 });
+    }
+
+    function reproduirError() {
+      const ctx = obtenirAudioCtx();
+      if (!ctx) return;
+      const ara = ctx.currentTime;
+      tocarNota(ctx, { freqInici: 155, freqFi: 130, inici: ara, durada: 0.1, tipus: 'sawtooth', volum: 0.12 });
+      tocarNota(ctx, { freqInici: 130, freqFi: 105, inici: ara + 0.12, durada: 0.14, tipus: 'sawtooth', volum: 0.12 });
+    }
+
+    function netejar(valor) {
+      return valor === undefined || valor === null ? '' : String(valor).trim();
+    }
+
+    function extreureColumnaA(fila) {
+      if (Array.isArray(fila)) return fila[0];
+      if (typeof fila === 'object' && fila !== null) {
+        if ('Enric' in fila) return fila['Enric'];
+        const claus = Object.keys(fila);
+        return claus.length > 0 ? fila[claus[0]] : undefined;
+      }
+      return undefined;
+    }
+
+    function extreureColumnaB(fila) {
+      if (Array.isArray(fila)) return fila[1];
+      if (typeof fila === 'object' && fila !== null) {
+        if ('1' in fila) return fila['1'];
+        const claus = Object.keys(fila);
+        return claus.length > 1 ? fila[claus[1]] : undefined;
+      }
+      return undefined;
+    }
+
+    function extreureColumnaD(fila) {
+      if (Array.isArray(fila)) return fila[3];
+      if (typeof fila === 'object' && fila !== null) {
+        if ('1st Kompanie' in fila) return fila['1st Kompanie'];
+        const claus = Object.keys(fila);
+        return claus.length > 3 ? fila[claus[3]] : undefined;
+      }
+      return undefined;
+    }
+
+    function extreureColumnaE(fila) {
+      if (Array.isArray(fila)) return fila[4];
+      if (typeof fila === 'object' && fila !== null) {
+        if ('Platoon Commander (Inf)' in fila) return fila['Platoon Commander (Inf)'];
+        const claus = Object.keys(fila);
+        return claus.length > 4 ? fila[claus[4]] : undefined;
+      }
+      return undefined;
+    }
+
+    function teAlgunValorActiu({ valorA, valorD, etiquetaBE }) {
+      const prefix = valorA !== undefined
+        ? (valorD !== undefined
+            ? (etiquetaBE !== undefined ? `${valorA}||${valorD}||${etiquetaBE}` : `${valorA}||${valorD}||`)
+            : `${valorA}||`)
+        : '';
+
+      return Object.entries(comptadorsAccions).some(([clau, accions]) => {
+        if (prefix && !clau.startsWith(prefix)) return false;
+        return Object.values(accions).some(v => typeof v === 'number' && v >= 1);
+      });
+    }
+
+    function crearContingutBE(valorB, valorE) {
+      const fragment = document.createDocumentFragment();
+
+      const spanB = document.createElement('span');
+      spanB.className = 'col-b';
+      spanB.textContent = valorB;
+
+      const spanBarra = document.createElement('span');
+      spanBarra.className = 'separador-barra';
+      spanBarra.textContent = '/';
+
+      const spanE = document.createElement('span');
+      spanE.textContent = valorE;
+
+      fragment.append(spanB, spanBarra, spanE);
+      return fragment;
+    }
+
+    function obtenirTotesLesUnitatsBE() {
+      const unitats = new Map();
+
+      for (const fila of totesLesFiles) {
+        const valorA = netejar(extreureColumnaA(fila));
+        const valorD = netejar(extreureColumnaD(fila));
+        const valorB = netejar(extreureColumnaB(fila));
+        const valorE = netejar(extreureColumnaE(fila));
+
+        if (!valorA || !valorD || (valorB === '' && valorE === '')) continue;
+
+        const etiquetaBE = `${valorB} / ${valorE}`;
+        const clau = `${valorA}||${valorD}||${etiquetaBE}`;
+
+        if (!unitats.has(clau)) {
+          unitats.set(clau, { clau, valorA, valorD, etiquetaBE });
+        }
+      }
+
+      Object.keys(comptadorsAccions).forEach(clau => {
+        if (!unitats.has(clau)) {
+          const [valorA = '', valorD = '', etiquetaBE = ''] = clau.split('||');
+          unitats.set(clau, { clau, valorA, valorD, etiquetaBE });
+        }
+      });
+
+      return Array.from(unitats.values());
+    }
+
+    function calcularResultats() {
+      const unitats = obtenirTotesLesUnitatsBE();
+      const grupsD = new Map();
+
+      unitats.forEach(({ clau, valorA, valorD, etiquetaBE }) => {
+        const clauGrup = `${valorA}||${valorD}`;
+        if (!grupsD.has(clauGrup)) {
+          grupsD.set(clauGrup, { valorA, valorD, elements: [] });
+        }
+
+        const accions = comptadorsAccions[clau] || {};
+        const sumatoriBase = Object.values(accions).reduce(
+          (acc, val) => acc + (typeof val === 'number' ? val : 0),
+          0
+        );
+
+        grupsD.get(clauGrup).elements.push({ valorA, valorD, etiquetaBE, sumatoriBase });
+      });
+
+      const items = [];
+      let bonusAplicat = false;
+
+      grupsD.forEach(({ valorA, valorD, elements }) => {
+        const grupActiu = teAlgunValorActiu({ valorA, valorD });
+        const bonusGrup = grupActiu ? 1 : 0;
+        if (bonusGrup > 0) bonusAplicat = true;
+
+        elements.forEach(item => {
+          const sumatori = item.sumatoriBase + bonusGrup;
+          if (sumatori > 0) {
+            items.push({
+              ...item,
+              bonus: bonusGrup,
+              sumatori
+            });
+          }
+        });
+      });
+
+      return { items, bonusAplicat };
+    }
+
+    function reiniciarComptadors() {
+      if (!confirm('Segur que vols reiniciar tots els comptadors a zero?')) return;
+      Object.keys(comptadorsAccions).forEach(clau => delete comptadorsAccions[clau]);
+      reproduirPongTrist();
+      mostrarColumnaA();
+    }
+
+    function mostrarColumnaA() {
+      const contenidor = document.getElementById('contenidor');
+      const estat = document.getElementById('estat');
+      contenidor.innerHTML = '';
+
+      const valorsUnics = new Set();
+
+      for (const fila of totesLesFiles) {
+        const valorA = netejar(extreureColumnaA(fila));
+        if (valorA !== '') valorsUnics.add(valorA);
+        if (valorsUnics.size >= 10) break;
+      }
+
+      const llistaValors = Array.from(valorsUnics).slice(0, 10);
+
+      if (llistaValors.length === 0) {
+        estat.style.display = 'block';
+        estat.textContent = 'No s\'han trobat valors a la columna A.';
+        return;
+      }
+
+      estat.style.display = 'none';
+
+      llistaValors.forEach(valorA => {
+        const boto = document.createElement('button');
+        boto.type = 'button';
+        boto.textContent = valorA;
+        boto.style.fontWeight = 'bold';
+        if (teAlgunValorActiu({ valorA })) {
+          boto.classList.add('boto-daurat');
+        }
+        boto.addEventListener('click', () => mostrarColumnaD(valorA));
+        contenidor.appendChild(boto);
+      });
+
+      const botoResultats = document.createElement('button');
+      botoResultats.type = 'button';
+      botoResultats.className = 'boto-resultats';
+      botoResultats.textContent = 'Resultats';
+      botoResultats.addEventListener('click', mostrarResultats);
+      contenidor.appendChild(botoResultats);
+
+      const botoReset = document.createElement('button');
+      botoReset.type = 'button';
+      botoReset.className = 'boto-reset';
+      botoReset.textContent = 'Reset';
+      botoReset.addEventListener('click', reiniciarComptadors);
+      contenidor.appendChild(botoReset);
+    }
+
+    function mostrarResultats() {
+      const contenidor = document.getElementById('contenidor');
+      contenidor.innerHTML = '';
+
+      const botoTornar = document.createElement('button');
+      botoTornar.type = 'button';
+      botoTornar.textContent = '← Tornar';
+      botoTornar.className = 'boto-tornar';
+      botoTornar.addEventListener('click', mostrarColumnaA);
+      contenidor.appendChild(botoTornar);
+
+      const titol = document.createElement('h2');
+      titol.id = 'titol';
+      titol.textContent = 'Resultats';
+      contenidor.appendChild(titol);
+
+      const { items: resultats, bonusAplicat } = calcularResultats();
+
+      if (resultats.length === 0) {
+        const buit = document.createElement('div');
+        buit.id = 'estat';
+        buit.textContent = 'No hi ha cap nivell B-E amb un sumatori superior a 0.';
+        contenidor.appendChild(buit);
+        return;
+      }
+
+      if (bonusAplicat) {
+        const avis = document.createElement('div');
+        avis.className = 'avis-bonus';
+        avis.textContent = 'Bonus actiu (+1 a totes les B-E de cada D activa)';
+        contenidor.appendChild(avis);
+      }
+
+      const grupsPerD = new Map();
+      resultats.forEach(item => {
+        const clauD = item.valorD || '(Sense D)';
+        if (!grupsPerD.has(clauD)) {
+          grupsPerD.set(clauD, []);
+        }
+        grupsPerD.get(clauD).push(item);
+      });
+
+      grupsPerD.forEach((elements, valorD) => {
+        const grup = document.createElement('div');
+        grup.className = 'grup-resultat-d';
+
+        const capcaleraGrup = document.createElement('div');
+        capcaleraGrup.className = 'capcalera-grup-d';
+        capcaleraGrup.textContent = valorD;
+        grup.appendChild(capcaleraGrup);
+
+        elements.forEach(({ valorA, etiquetaBE, sumatori }) => {
+          const fila = document.createElement('div');
+          fila.className = 'fila-resultat';
+
+          const info = document.createElement('div');
+          info.className = 'info-resultat';
+
+          const context = document.createElement('div');
+          context.className = 'context-resultat';
+          context.textContent = valorA;
+
+          const etiqueta = document.createElement('div');
+          etiqueta.className = 'text-accio';
+          const parts = etiquetaBE.split('/');
+          if (parts.length === 2) {
+            etiqueta.appendChild(crearContingutBE(parts[0].trim(), parts[1].trim()));
+          } else {
+            etiqueta.textContent = etiquetaBE;
+          }
+
+          info.append(context, etiqueta);
+
+          const total = document.createElement('div');
+          total.className = 'total-resultat';
+          total.textContent = String(sumatori);
+
+          fila.append(info, total);
+          grup.appendChild(fila);
+        });
+
+        contenidor.appendChild(grup);
+      });
+    }
+
+    function mostrarColumnaD(valorASeleccionat) {
+      const contenidor = document.getElementById('contenidor');
+      contenidor.innerHTML = '';
+
+      const botoTornar = document.createElement('button');
+      botoTornar.type = 'button';
+      botoTornar.textContent = '← Tornar';
+      botoTornar.className = 'boto-tornar';
+      botoTornar.addEventListener('click', mostrarColumnaA);
+      contenidor.appendChild(botoTornar);
+
+      const titol = document.createElement('h2');
+      titol.id = 'titol';
+      titol.textContent = valorASeleccionat;
+      contenidor.appendChild(titol);
+
+      const valorsDUnics = new Set();
+
+      for (const fila of totesLesFiles) {
+        const valorA = netejar(extreureColumnaA(fila));
+        if (valorA === valorASeleccionat) {
+          const valorD = netejar(extreureColumnaD(fila));
+          if (valorD !== '') valorsDUnics.add(valorD);
+        }
+      }
+
+      if (valorsDUnics.size === 0) {
+        const buit = document.createElement('div');
+        buit.id = 'estat';
+        buit.textContent = 'No hi ha valors a la columna D per a aquest element.';
+        contenidor.appendChild(buit);
+        return;
+      }
+
+      valorsDUnics.forEach(valorD => {
+        const boto = document.createElement('button');
+        boto.type = 'button';
+        boto.textContent = valorD;
+        boto.style.fontWeight = 'bold';
+        if (teAlgunValorActiu({ valorA: valorASeleccionat, valorD })) {
+          boto.classList.add('boto-daurat');
+        }
+        boto.addEventListener('click', () => mostrarColumnaBE(valorASeleccionat, valorD));
+        contenidor.appendChild(boto);
+      });
+    }
+
+    function mostrarColumnaBE(valorASeleccionat, valorDSeleccionat) {
+      const contenidor = document.getElementById('contenidor');
+      contenidor.innerHTML = '';
+
+      const botoTornar = document.createElement('button');
+      botoTornar.type = 'button';
+      botoTornar.textContent = '← Tornar';
+      botoTornar.className = 'boto-tornar';
+      botoTornar.addEventListener('click', () => mostrarColumnaD(valorASeleccionat));
+      contenidor.appendChild(botoTornar);
+
+      const titol = document.createElement('h2');
+      titol.id = 'titol';
+      titol.textContent = valorDSeleccionat;
+      contenidor.appendChild(titol);
+
+      const subtitol = document.createElement('div');
+      subtitol.id = 'subtitol';
+      subtitol.textContent = valorASeleccionat;
+      contenidor.appendChild(subtitol);
+
+      const combinacionsUniques = new Map();
+
+      for (const fila of totesLesFiles) {
+        const valorA = netejar(extreureColumnaA(fila));
+        const valorD = netejar(extreureColumnaD(fila));
+
+        if (valorA === valorASeleccionat && valorD === valorDSeleccionat) {
+          const valorB = netejar(extreureColumnaB(fila));
+          const valorE = netejar(extreureColumnaE(fila));
+
+          if (valorB !== '' || valorE !== '') {
+            const clau = `${valorB} / ${valorE}`;
+            if (!combinacionsUniques.has(clau)) {
+              combinacionsUniques.set(clau, { valorB, valorE });
+            }
+          }
+        }
+      }
+
+      if (combinacionsUniques.size === 0) {
+        const buit = document.createElement('div');
+        buit.id = 'estat';
+        buit.textContent = 'No hi ha valors a les columnes B i E per a aquesta selecció.';
+        contenidor.appendChild(buit);
+        return;
+      }
+
+      combinacionsUniques.forEach(({ valorB, valorE }, etiqueta) => {
+        const boto = document.createElement('button');
+        boto.type = 'button';
+        boto.appendChild(crearContingutBE(valorB, valorE));
+        if (teAlgunValorActiu({ valorA: valorASeleccionat, valorD: valorDSeleccionat, etiquetaBE: etiqueta })) {
+          boto.classList.add('boto-daurat');
+        }
+        boto.addEventListener('click', () => {
+          mostrarAccions(valorASeleccionat, valorDSeleccionat, valorB, valorE, etiqueta);
+        });
+        contenidor.appendChild(boto);
+      });
+    }
+
+    function mostrarAccions(valorASeleccionat, valorDSeleccionat, valorB, valorE, etiquetaBE) {
+      const contenidor = document.getElementById('contenidor');
+      contenidor.innerHTML = '';
+
+      const botoTornar = document.createElement('button');
+      botoTornar.type = 'button';
+      botoTornar.textContent = '← Tornar';
+      botoTornar.className = 'boto-tornar';
+      botoTornar.addEventListener('click', () => mostrarColumnaBE(valorASeleccionat, valorDSeleccionat));
+      contenidor.appendChild(botoTornar);
+
+      const capcalera = document.createElement('h2');
+      capcalera.className = 'capcalera-be';
+      capcalera.appendChild(crearContingutBE(valorB, valorE));
+      contenidor.appendChild(capcalera);
+
+      const subtitol = document.createElement('div');
+      subtitol.id = 'subtitol';
+      subtitol.textContent = `${valorASeleccionat} · ${valorDSeleccionat}`;
+      contenidor.appendChild(subtitol);
+
+      const accions = [
+        { nom: 'RB (Rebre baixes)', min: 0, max: 1, pas: 1 },
+        { nom: 'H (Heroisme)', min: 0, max: 1, pas: 1 },
+        { nom: 'DUD (Destruïr unitat dispars)', min: 0, max: 20, pas: 1 },
+        { nom: 'DUA (Destruïr unitat assalt)', min: 0, max: 60, pas: 3 }
+      ];
+
+      const clauUnitat = `${valorASeleccionat}||${valorDSeleccionat}||${etiquetaBE}`;
+      if (!comptadorsAccions[clauUnitat]) {
+        comptadorsAccions[clauUnitat] = {};
+      }
+
+      accions.forEach(({ nom, min, max, pas }) => {
+        if (typeof comptadorsAccions[clauUnitat][nom] !== 'number') {
+          comptadorsAccions[clauUnitat][nom] = 0;
+        }
+
+        const fila = document.createElement('div');
+        fila.className = 'fila-accio';
+
+        const text = document.createElement('div');
+        text.className = 'text-accio';
+        text.textContent = nom;
+
+        const controls = document.createElement('div');
+        controls.className = 'controls-comptador';
+
+        const botoMenys = document.createElement('button');
+        botoMenys.type = 'button';
+        botoMenys.className = 'boto-circular';
+        botoMenys.textContent = '-';
+        botoMenys.setAttribute('aria-label', `Restar ${nom}`);
+
+        const valor = document.createElement('span');
+        valor.className = 'valor-comptador';
+        valor.textContent = String(comptadorsAccions[clauUnitat][nom]);
+
+        const botoMes = document.createElement('button');
+        botoMes.type = 'button';
+        botoMes.className = 'boto-circular';
+        botoMes.textContent = '+';
+        botoMes.setAttribute('aria-label', `Sumar ${nom}`);
+
+        botoMenys.addEventListener('click', () => {
+          const actual = comptadorsAccions[clauUnitat][nom];
+          if (actual - pas < min) {
+            reproduirError();
+            return;
+          }
+          comptadorsAccions[clauUnitat][nom] = actual - pas;
+          valor.textContent = String(comptadorsAccions[clauUnitat][nom]);
+          reproduirPongTrist();
+          console.log('Comptador:', nom, comptadorsAccions[clauUnitat][nom]);
+        });
+
+        botoMes.addEventListener('click', () => {
+          const actual = comptadorsAccions[clauUnitat][nom];
+          if (actual + pas > max) {
+            reproduirError();
+            return;
+          }
+          comptadorsAccions[clauUnitat][nom] = actual + pas;
+          valor.textContent = String(comptadorsAccions[clauUnitat][nom]);
+          reproduirPingAlegre();
+          console.log('Comptador:', nom, comptadorsAccions[clauUnitat][nom]);
+        });
+
+        controls.append(botoMenys, valor, botoMes);
+        fila.append(text, controls);
+        contenidor.appendChild(fila);
+      });
+    }
+
+    async function carregarDades() {
+      const estat = document.getElementById('estat');
+
+      try {
+        const resposta = await fetch(url, { redirect: 'follow' });
+        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+
+        const dades = await resposta.json();
+        totesLesFiles = Array.isArray(dades)
+          ? dades
+          : (dades.data || dades.values || Object.values(dades).find(Array.isArray) || []);
+
+        mostrarColumnaA();
+      } catch (error) {
+        console.error(error);
+        estat.textContent = 'Error en llegir el JSON.';
+      }
+    }
+
+    carregarDades();
+  </script>
+
+</body>
+</html>
